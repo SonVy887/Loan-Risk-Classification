@@ -45,38 +45,46 @@ pip install -r requirements.txt
 ## Project Directory Structure
 
 ```text
-├── Machine Learning <- Thư mục gốc của dự án
-│   ├── api <- Chứa mã nguồn FastAPI phục vụ REST API và suy luận mô hình
-│   │   ├── __init__.py <- Đánh dấu package Python cho thư mục api
-│   │   ├── main.py <- Khởi tạo FastAPI, lifespan nạp model, cấu hình CORS và các endpoint (/health, /models, /predict, /predict/compare)
-│   │   ├── predictor.py <- ModelRegistry nạp 4 file .joblib vào RAM, dự đoán và tính TreeSHAP (pred_contribs=True)
-│   │   └── schemas.py <- Pydantic validation (chặn lãi suất 0-20%, tuổi 18-100, credit_score 300-850) và quy đổi VND -> USD
-│   ├── data <- Chứa dữ liệu thô và dữ liệu đã xử lý
-│   │   ├── processed <- Tập train.csv (80% = 35.994 dòng) và test.csv (20% = 8.999 dòng) chia theo stratify=y
-│   │   └── raw <- Dữ liệu gốc bất biến loan_data.csv (45.000 dòng) tải từ Kaggle
-│   ├── models <- Lưu các Model Artifacts (.joblib) và chỉ số đánh giá sau huấn luyện
-│   │   ├── logistic_regression.joblib <- Pipeline tiền xử lý + Logistic Regression
-│   │   ├── svm.joblib <- Pipeline tiền xử lý + LinearSVC (CalibratedClassifierCV)
-│   │   ├── random_forest.joblib <- Pipeline tiền xử lý + Random Forest
-│   │   ├── xgboost.joblib <- Best Model (Pipeline tiền xử lý + XGBoost đã tuning)
-│   │   └── metadata.json <- Tổng hợp Accuracy, Precision, Recall, F1, ROC-AUC và Confusion Matrix của 4 mô hình
-│   ├── notebooks <- Toàn bộ Jupyter Notebooks (đã giữ nguyên output thực thi)
-│   │   ├── 01_eda.ipynb <- Khám phá dữ liệu, kiểm tra mất cân bằng lớp (~78%/22%), outlier và phân bố đặc trưng
-│   │   ├── 02_preprocessing.ipynb <- Lọc 7 outlier tuổi > 100, chia Train/Test trước khi Scale/OneHot để chống Data Leakage
-│   │   ├── 03_train_compare_4models.ipynb <- So sánh 4 thuật toán bằng 5-Fold Stratified Cross-Validation
-│   │   └── 04_tuning_and_export.ipynb <- Tuning XGBoost, Confusion Matrix, ROC Curve, Top 10 Feature Importance, Threshold Tuning & TreeSHAP
-│   ├── tests <- Chứa các bài kiểm thử tự động cho API
-│   │   └── test_api.py <- Kiểm thử các endpoint (/health, /models, /predict, /predict/compare, lỗi 422) bằng pytest & httpx
-│   ├── web <- Giao diện người dùng xây dựng bằng React + Vite + Tailwind CSS
-│   │   ├── index.html <- Trang HTML gốc
-│   │   ├── package.json <- Khai báo thư viện và script build/dev của Frontend
-│   │   ├── vite.config.js <- Cấu hình bundler Vite
-│   │   └── src <- Mã nguồn giao diện (App.jsx, index.css, ResultCard3D.jsx, ModelsTab.jsx, DatasetTab.jsx, IosToggle.jsx)
-│   ├── .gitignore <- Danh sách file/thư mục bỏ qua khi đẩy lên GitHub (.venv, node_modules, __pycache__, .env...)
-│   ├── Dockerfile <- Đóng gói API FastAPI trên nền python:3.14-slim để triển khai lên Render / Hugging Face
-│   ├── Loan_Classification_Notebooks.pdf <- Bản in PDF tổng hợp toàn bộ Code và Output của cả 4 Jupyter Notebooks
-│   ├── requirements.txt <- Danh sách thư viện Python được ghim cứng phiên bản (==) khớp với môi trường đã chạy
-│   └── README.md <- Tài liệu hướng dẫn tổng quan cho dự án
+├── Machine Learning                           <- Thư mục gốc của dự án
+│   ├── api                                    <- Backend REST API (FastAPI)
+│   │   ├── __init__.py                        <- Khai báo Python package cho api
+│   │   ├── main.py                            <- Khởi tạo app, CORS và các endpoint API
+│   │   ├── predictor.py                       <- Nạp 4 model .joblib, dự đoán & tính TreeSHAP
+│   │   └── schemas.py                         <- Kiểm tra dữ liệu đầu vào & quy đổi VND/USD
+│   ├── data                                   <- Dữ liệu huấn luyện và kiểm thử
+│   │   ├── processed                          <- Tập train.csv (80%) & test.csv (20%) đã làm sạch
+│   │   └── raw                                <- Dữ liệu gốc loan_data.csv (45.000 dòng)
+│   ├── models                                 <- Lưu Model Artifacts & kết quả đánh giá
+│   │   ├── logistic_regression.joblib         <- Pipeline Logistic Regression
+│   │   ├── svm.joblib                         <- Pipeline LinearSVC (Calibrated)
+│   │   ├── random_forest.joblib               <- Pipeline Random Forest
+│   │   ├── xgboost.joblib                     <- Best Model (Pipeline XGBoost đã tuning)
+│   │   └── metadata.json                      <- Chỉ số đánh giá & Confusion Matrix 4 mô hình
+│   ├── notebooks                              <- Jupyter Notebooks (giữ nguyên output)
+│   │   ├── 01_eda.ipynb                       <- Khám phá dữ liệu, mất cân bằng lớp & outlier
+│   │   ├── 02_preprocessing.ipynb             <- Lọc outlier, chia Train/Test & chống Data Leakage
+│   │   ├── 03_train_compare_4models.ipynb     <- So sánh 4 thuật toán bằng 5-Fold Stratified CV
+│   │   └── 04_tuning_and_export.ipynb         <- Tuning XGBoost, Feature Importance, Threshold & TreeSHAP
+│   ├── tests                                  <- Kiểm thử tự động
+│   │   └── test_api.py                        <- Test các endpoint FastAPI bằng pytest
+│   ├── web                                    <- Giao diện Web (React + Vite + Tailwind CSS)
+│   │   ├── index.html                         <- Trang HTML gốc
+│   │   ├── package.json                       <- Khai báo thư viện & script Frontend
+│   │   ├── vite.config.js                     <- Cấu hình build Vite
+│   │   └── src                                <- Mã nguồn giao diện
+│   │       ├── App.jsx                        <- Form thẩm định hồ sơ & chọn ngưỡng duyệt
+│   │       ├── index.css                      <- Style chung (Liquid Glass)
+│   │       ├── main.jsx                       <- Điểm khởi chạy ứng dụng React
+│   │       └── components                     <- Các thành phần giao diện con
+│   │           ├── DatasetTab.jsx             <- Tab thông tin bộ dữ liệu & quy trình xử lý
+│   │           ├── IosToggle.jsx              <- Nút gạt so sánh 4 mô hình
+│   │           ├── ModelsTab.jsx              <- Tab bảng hiệu năng, Confusion Matrix & Top 10 Feature
+│   │           └── ResultCard3D.jsx           <- Thẻ kết quả 3D, so sánh 4 mô hình & TreeSHAP
+│   ├── .gitignore                             <- Loại trừ file tạm/môi trường khi đẩy lên GitHub
+│   ├── Dockerfile                             <- Đóng gói Backend API để deploy (Render)
+│   ├── Loan_Classification_Notebooks.pdf      <- Bản PDF tổng hợp Code & Output của 4 notebooks
+│   ├── requirements.txt                       <- Danh sách thư viện Python ghim cứng phiên bản (==)
+│   └── README.md                              <- Tài liệu hướng dẫn tổng quan dự án
 ```
 
 > **Note:** Các thư mục môi trường cục bộ như `.venv/`, `web/node_modules/`, `__pycache__/` và file biến môi trường `.env` (nếu có) không được đưa lên GitHub vì đã nằm trong danh sách loại trừ của `.gitignore`. Nếu triển khai Frontend tách rời (ví dụ trên Vercel), cấu hình biến môi trường `VITE_API_URL` trỏ về URL Backend đang chạy (mặc định local là `http://localhost:8000`).
