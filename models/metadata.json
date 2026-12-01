@@ -28,7 +28,7 @@
       "recall": 0.747,
       "f1": 0.7591,
       "roc_auc": 0.9523,
-      "train_seconds": 0.21,
+      "train_seconds": 0.165,
       "confusion_matrix": [
         [
           6557,
@@ -47,7 +47,7 @@
       "recall": 0.7475,
       "f1": 0.7598,
       "roc_auc": 0.9522,
-      "train_seconds": 0.555,
+      "train_seconds": 0.342,
       "confusion_matrix": [
         [
           6559,
@@ -66,7 +66,7 @@
       "recall": 0.7565,
       "f1": 0.8221,
       "roc_auc": 0.9732,
-      "train_seconds": 1.129,
+      "train_seconds": 1.21,
       "confusion_matrix": [
         [
           6831,
@@ -85,7 +85,7 @@
       "recall": 0.822,
       "f1": 0.8554,
       "roc_auc": 0.9792,
-      "train_seconds": 1.086,
+      "train_seconds": 1.123,
       "confusion_matrix": [
         [
           6799,

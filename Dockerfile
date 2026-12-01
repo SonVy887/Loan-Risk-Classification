@@ -4,16 +4,16 @@ FROM python:3.14-slim
 RUN useradd -m -u 1000 user
 WORKDIR /app
 
-# Chỉ cài các thư viện cần thiết cho API để build nhanh
+# Chỉ cài các thư viện cần thiết cho API (ghim đúng phiên bản đã test)
 RUN pip install --no-cache-dir \
-    fastapi \
-    "uvicorn[standard]" \
-    pydantic \
-    numpy \
-    pandas \
-    scikit-learn \
-    xgboost \
-    joblib
+    fastapi==0.165.0 \
+    "uvicorn[standard]==0.54.0" \
+    pydantic==2.14.4 \
+    numpy==2.5.5 \
+    pandas==3.1.1 \
+    scikit-learn==1.9.1 \
+    xgboost==3.4.1 \
+    joblib==1.6.0
 
 # Sao chép code API và 4 mô hình đã huấn luyện
 COPY --chown=user:user api ./api

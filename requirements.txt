@@ -1,20 +1,21 @@
+# Python >= 3.12 (tested on Python 3.14.4)
 # Data & Machine Learning
-pandas>=2.2.0
-numpy>=1.26.0
-scikit-learn>=1.5.0
-xgboost>=2.1.0
-joblib>=1.4.0
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
 
 # Visualization & Notebooks
-matplotlib>=3.9.0
-seaborn>=0.13.0
-ipykernel>=6.29.0
+matplotlib==3.11.2
+seaborn==0.13.2
+ipykernel==7.4.0
 
 # REST API (FastAPI)
-fastapi>=0.115.0
-uvicorn[standard]>=0.32.0
-pydantic>=2.9.0
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
 
 # Automated Testing
-pytest>=8.0.0
-httpx>=0.27.0
+pytest==9.2.0
+httpx==0.28.1
